@@ -1,0 +1,62 @@
+{
+    "name": "yilmazmurad/reportsink",
+    "description": "Zero-dependency W3C Reporting API toolkit for PHP 8.3+: typed parsing of CSP, deprecation, intervention, crash, NEL, Permissions-Policy and COEP reports, Reporting-Endpoints/Report-To/NEL header builders, noise filtering and a CORS-aware receiver.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "reporting-api",
+        "csp",
+        "content-security-policy",
+        "csp-report",
+        "nel",
+        "network-error-logging",
+        "reporting-endpoints",
+        "report-to",
+        "deprecation",
+        "security",
+        "observability"
+    ],
+    "authors": [
+        {
+            "name": "Murat Yılmaz",
+            "homepage": "https://github.com/yilmazmurad"
+        }
+    ],
+    "require": {
+        "php": "^8.3"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.0",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "friendsofphp/php-cs-fixer": "^3.64"
+    },
+    "autoload": {
+        "psr-4": {
+            "Yilmazmurad\\ReportSink\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Yilmazmurad\\ReportSink\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --no-progress",
+        "lint": "php-cs-fixer fix --dry-run --diff",
+        "fix": "php-cs-fixer fix",
+        "ci": [
+            "@lint",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.3.0"
+        }
+    },
+    "minimum-stability": "stable"
+}
